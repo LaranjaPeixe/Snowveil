@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>雪隐 · Snowveil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11M2.7 10.1 7 9l-1.2-4.3m12.4 14.6L17 15l4.3-1.1m.2-7.4-19 11m18.8-7.4L17 9l1.2-4.3M5.8 19.3 7 15l-4.3-1.1"/></symbol>
+  <symbol id="mountains" viewBox="0 0 24 24"><path d="M1 20 9 5l8 15H1Zm12-9 3-5 7 14h-6M6 11l3 2 3-2"/><circle cx="18.5" cy="3.6" r="1.25"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 9 4v5q-1 8-9 11-8-3-9-11V6q6-1 9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24">
+    <path d="m2 7 10-5 10 5-10 5Z" fill="currentColor" fill-opacity=".2"/>
+    <path d="m2 12 10 5 10-5" stroke="var(--middle)"/>
+    <path d="m2 17 10 5 10-5" stroke="var(--bottom)"/>
+  </symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><path d="M20.5 9A9 9 0 0 0 5 6l-2 3m0-5v5h5m-4.5 6A9 9 0 0 0 19 18l2-3m0 5v-5h-5"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="m3 3 18 18M9.5 5.4Q17 4 22 12q-1 2.4-3.4 4.5m-3 1.9Q8 21 2 12a18 18 0 0 1 4-5m4 3a3 3 0 0 0 4 4"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 6a7 7 0 0 0-1 4c0 3-1 5-2 7h14m3-3a9 9 0 0 1-1-4q-.2-7-7-7l-2 .3M10 21q2 1 4 0M2 2l20 20"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 0 5M3 5v5h5m4-3v5l3 2"/></symbol>
+  <symbol id="pass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m5.5 5.5 13 13"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<main>
+  <header id="scene">
+    <div class="brand"><svg><use href="#mountains"/></svg>雪隐 <small>SNOWVEIL</small><span id="preview" hidden>预览</span></div>
+    <button id="snowfall" aria-pressed="true" aria-label="飘雪动画"><svg><use href="#snow"/></svg></button>
+    <div class="hero">
+      <button id="power" role="switch" aria-label="广告过滤" aria-describedby="status" aria-checked="false" disabled>
+        <span class="master">广告过滤<span class="toggle"></span></span>
+        <span id="summary"><svg aria-hidden="true"><use href="#shield"/></svg><span id="status" role="status">正在读取</span></span>
+      </button>
+    </div>
+  </header>
+  <div class="body">
+    <button id="flakeStats" hidden disabled>
+      <svg aria-hidden="true"><use href="#snow"/></svg>
+      <strong id="hits"></strong>朵雪花轻轻飘落…
+    </button>
+    <section id="rulesCard" class="linked-card" aria-label="订阅">
+      <div class="subscription">
+        <div class="mark"><svg><use href="#layers"/></svg></div>
+        <div class="source"><h1>秋风广告规则</h1><small id="version">AWAvenue</small></div>
+        <button id="update" aria-label="立即更新订阅" disabled><svg><use href="#sync"/></svg><span>更新</span></button>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <button class="row" id="privacy" role="switch" aria-checked="false" disabled>
+        <svg><use href="#eye"/></svg>拦截追踪<span class="toggle"></span>
+      </button>
+      <hr class="divider" aria-hidden="true">
+      <button class="row" id="push" role="switch" aria-checked="false" disabled>
+        <svg><use href="#bell"/></svg>拦截推送与云控<span class="toggle"></span>
+      </button>
+      <hr class="divider" aria-hidden="true">
+      <div class="row schedule">
+        <svg><use href="#timer"/></svg>
+        <span id="autoLabel">自动更新</span>
+        <label id="period"><select id="interval" aria-label="检查周期" disabled>
+          <option value="1">每天</option><option value="3">每 3 天</option>
+          <option value="7" selected>每 7 天</option><option value="14">每 14 天</option><option value="30">每 30 天</option>
+        </select><svg><use href="#next"/></svg></label>
+        <button id="auto" role="switch" aria-labelledby="autoLabel" aria-checked="false" disabled><span class="toggle"></span></button>
+      </div>
+    </section>
+    <section id="toolsCard" class="linked-card" aria-label="域名管理">
+      <button class="row" id="allow" disabled><svg><use href="#pass"/></svg>白名单<small id="allowCount"></small><svg><use href="#next"/></svg></button>
+      <hr class="divider" aria-hidden="true">
+      <button class="row" id="deny" disabled><svg><use href="#block"/></svg>自定义拦截<small id="denyCount"></small><svg><use href="#next"/></svg></button>
+      <hr class="divider" aria-hidden="true">
+      <button class="row" id="lookup" disabled><svg><use href="#find"/></svg>域名查询<svg><use href="#next"/></svg></button>
+    </section>
+    <button id="retry" hidden>重新读取</button>
+  </div>
+  <canvas id="flakes" aria-hidden="true" hidden></canvas>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+  <form id="editor">
+    <div class="sheetTitle"><h2 id="heading"></h2><button id="cancel" type="button" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <textarea id="domains" maxlength="51000" autocapitalize="none" spellcheck="false" aria-label="域名列表" placeholder="每行一个完整域名&#10;ads.example.com"></textarea>
+    <input id="query" type="text" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="查询域名" placeholder="输入域名" maxlength="254">
+    <p id="result" aria-live="polite"></p>
+    <button id="submit" type="submit">保存</button>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="snow.js"></script>
+<script src="app.js"></script>
+</body></html>
